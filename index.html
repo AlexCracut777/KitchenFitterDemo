@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keystone Kitchens & Bathrooms</title>
+<meta name="description" content="Fitted kitchens and bathrooms across Dublin and Leinster, designed, supplied and fitted by one team.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexcracut777.github.io/KitchenFitterDemo/">
+<meta property="og:title" content="Keystone Kitchens & Bathrooms | Demo by Let There Be Sites">
+<meta property="og:description" content="Scroll to watch an empty room become a finished kitchen, right up to the lights coming on. A demo website by Let There Be Sites.">
+<meta property="og:image" content="https://alexcracut777.github.io/KitchenFitterDemo/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alexcracut777.github.io/KitchenFitterDemo/assets/og.jpg">
+<meta name="theme-color" content="#e9e1d6">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..650&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful tradesman's voice; plain, proud, unhurried. Short sentences, no jargon.
+   IDEA: the page is the job itself, a room being fitted. It opens as a pencil-marked site and ends as a lit kitchen at dusk.
+   PICTURE: the scroll-driven film, with survey dimensions drawn onto the bare walls, plus a live shaker-door finish sampler.
+   COLOUR and TYPE: plaster and warm white, deep sage from the doors, brass from the handles, a dusk-dark finale; Fraunces titles, Figtree text.
+   LAYOUT: sticky film (full-bleed on phones, framed beside a build checklist on desktop), then price list, before/after, process band, finishes, survey form. */
+:root{color-scheme:light;--paper:#f8f6f1;--plaster:#ebe4d9;--ink:#1f261d;--muted:#5b6456;--line:rgba(31,38,29,.14);--sage:#4d5d43;--sage2:#7f8c6b;--deep:#283325;--brass:#b0844a;--night:#1b1714;--lamp:#f3cc8f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Figtree",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:500;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1,h2{font-size:clamp(32px,4vw,52px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.band{padding:clamp(64px,8vw,120px) max(5vw,20px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px/1 "Figtree",sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn.solid{background:var(--sage);color:#fff}.btn.solid:hover{background:#3e4c36}
+.btn.ghost{border-color:currentColor;color:inherit;background:transparent}.btn.ghost:hover{background:rgba(127,140,107,.14)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:12px max(5vw,20px);color:var(--ink);transition:background .35s,color .35s,border-color .35s;border-bottom:1px solid transparent}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{display:block;font:600 21px/1 "Fraunces",serif;letter-spacing:.01em}
+.brand small{display:block;font-size:12px;color:var(--muted);margin-top:3px;transition:color .35s}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;padding:10px 0;opacity:.8}.nav a:hover{opacity:1}
+.top .btn{min-height:42px;padding:0 18px;font-size:15px}
+.top.solid{background:rgba(248,246,241,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:var(--line)}
+.top.night{color:#f4ede2}.top.night .brand small{color:rgba(244,237,226,.7)}
+.top.night .btn.solid{background:var(--lamp);color:var(--night)}
+
+/* film */
+.film{position:relative;height:600vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--sbg,#e9e1d6);--sink:var(--ink);color:var(--sink);transition:color .4s}
+.stage.night{--sink:#f4ede2}
+.frame{position:absolute;inset:0;background:#cfc4b4}
+.frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.halo{display:none}
+.shade{position:absolute;inset:auto 0 0;height:50%;pointer-events:none;background:linear-gradient(to top,rgba(24,20,16,.86),rgba(24,20,16,.55) 45%,rgba(24,20,16,0))}
+.topfade{position:absolute;inset:0 0 auto;height:130px;pointer-events:none;background:linear-gradient(rgba(235,228,218,.92),rgba(235,228,218,0));transition:opacity .4s}
+.stage.night .topfade{opacity:0}
+.stage.night .topfade2{opacity:1}
+.topfade2{position:absolute;inset:0 0 auto;height:130px;pointer-events:none;background:linear-gradient(rgba(27,23,20,.8),rgba(27,23,20,0));opacity:0;transition:opacity .4s}
+.copy{position:absolute;inset:auto 0 0;height:0}
+.beat{position:absolute;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));padding:0 20px;color:#fff;display:flex;flex-direction:column;gap:10px;opacity:0;visibility:hidden;will-change:opacity,transform}
+.beat .label{font-size:13px;font-weight:600;color:rgba(255,255,255,.8)}
+.beat h1,.beat h2{font-size:clamp(27px,7.4vw,36px);line-height:1.06;text-shadow:0 2px 16px rgba(0,0,0,.35)}
+.beat p{font-size:15px;line-height:1.5;max-width:36ch;color:rgba(255,255,255,.86)}
+.beat .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.beat .btn{min-height:46px;padding:0 20px;font-size:15px}
+.beat .btn.solid{background:#fff;color:var(--deep)}.beat .btn.solid:hover{background:var(--plaster)}
+.beat .btn.ghost{color:#fff}
+.chip{position:absolute;left:20px;top:74px;display:flex;flex-direction:column;gap:7px;padding:9px 12px 10px;border-radius:12px;background:rgba(27,23,20,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:13px;line-height:1.2}
+.chip i{display:flex;gap:3px}.chip i b{display:block;width:16px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);transition:background .3s}
+.chip i b.on{background:var(--lamp)}
+.log{display:none}
+.cue{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:8px;display:none;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.cue i{display:block;width:1px;height:14px;background:currentColor;animation:cue 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.loader{position:absolute;left:50%;top:42%;transform:translateX(-50%);font-size:13px;color:var(--ink);display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;background:rgba(235,228,218,.85)}
+.loader[hidden]{display:none}
+.loader span{display:block;width:80px;height:2px;background:var(--line);overflow:hidden}
+.loader span b{display:block;height:100%;width:0;background:var(--sage)}
+
+/* desktop: framed film beside the build checklist */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+  .film{height:680vh}
+  .stage{--fh:min(calc(100svh - 128px),1100px);--fw:calc(var(--fh)*.5625);--gx:max(5vw,28px)}
+  .stage::before{content:"";position:absolute;inset:0;opacity:var(--grid,0);pointer-events:none;background-image:linear-gradient(rgba(31,38,29,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(31,38,29,.09) 1px,transparent 1px);background-size:36px 36px}
+  .frame{inset:auto;right:var(--gx);top:calc(50% + 30px);height:var(--fh);width:var(--fw);transform:translateY(-50%);border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(31,26,20,.55),0 0 0 1px rgba(31,38,29,.08)}
+  .halo{display:block;position:absolute;right:calc(var(--gx) - var(--fw)*.35);top:calc(50% + 30px);width:calc(var(--fw)*1.7);height:calc(var(--fh)*1.2);transform:translateY(-50%);background:radial-gradient(closest-side,rgba(243,190,110,.42),rgba(243,190,110,0));opacity:0;pointer-events:none}
+  .shade,.topfade,.topfade2,.chip{display:none}
+  .copy{inset:auto;left:var(--gx);right:calc(var(--gx) + var(--fw) + clamp(40px,6vw,110px));top:100px;bottom:47%;height:auto}
+  .beat{bottom:0;padding:0;color:var(--sink);gap:16px}
+  .beat .label{color:var(--brass);font-size:14px}
+  .stage.night .beat .label{color:var(--lamp)}
+  .beat h1{font-size:clamp(36px,3.9vw,52px);text-shadow:none}
+  .beat h2{font-size:clamp(32px,3.4vw,46px);text-shadow:none}
+  .beat p{font-size:17px;max-width:42ch;color:var(--sink);opacity:.78}
+  .beat .btn.solid{background:var(--sage);color:#fff}.beat .btn.solid:hover{background:#3e4c36}
+  .stage.night .beat .btn.solid{background:var(--lamp);color:var(--night)}
+  .beat .btn.ghost{color:var(--sink)}
+  .log{display:grid;gap:2px;position:absolute;left:var(--gx);right:calc(var(--gx) + var(--fw) + clamp(40px,6vw,110px));top:calc(53% + 22px);margin:0;padding:0;list-style:none;max-width:420px}
+  .log li{display:flex;align-items:center;gap:14px;font-size:15px;padding:5px 0;opacity:.5;transition:opacity .3s}
+  .log li::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;transition:background .3s,border-color .3s,box-shadow .3s}
+  .log li.past{opacity:.75}.log li.past::before{background:currentColor}
+  .log li.now{opacity:1;font-weight:600}.log li.now::before{border-color:var(--brass);background:var(--brass);box-shadow:0 0 0 4px rgba(176,132,74,.22)}
+  .stage.night .log li.now::before{border-color:var(--lamp);background:var(--lamp);box-shadow:0 0 0 4px rgba(243,204,143,.25)}
+  .cue{display:flex;left:var(--gx);right:auto;margin:0;bottom:22px}
+  .stage.night .cue{color:rgba(244,237,226,.7)}
+  .loader{top:auto;bottom:14px}
+}
+
+/* services: a fitter's price list */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 60px;align-items:end;margin-bottom:44px}
+.head p{font-size:17px;max-width:50ch}
+.menu{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px)}
+.menu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line)}
+.menu p{grid-column:1/-1;color:var(--muted);max-width:52ch}
+.menu .from{font-size:14px;color:var(--muted);white-space:nowrap}
+.menu .from strong{font:500 22px/1 "Fraunces",serif;color:var(--ink);margin-left:6px}
+.note{margin-top:14px}
+
+/* our work: before/after */
+#work{background:var(--plaster)}
+.workgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ba{position:relative;height:min(78svh,820px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;--x:50%;box-shadow:0 30px 60px -30px rgba(31,26,20,.5)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 14px rgba(0,0,0,.3)}
+.ba .handle::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(31,38,29,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat;border:1.5px solid #fff;backdrop-filter:blur(4px)}
+.ba .tag{position:absolute;top:14px;padding:6px 12px;border-radius:999px;background:rgba(31,38,29,.6);color:#fff;font-size:13px}
+.ba .tag.l{left:14px}.ba .tag.r{right:14px}
+.ba input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.ba:has(input:focus-visible){outline:2px solid var(--brass);outline-offset:3px}
+.spec{margin:30px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}
+.spec div{border-top:1px solid var(--line);padding-top:12px}
+.spec dt{font-size:13px;font-weight:600;color:var(--brass)}
+.spec dd{margin:4px 0 0}
+
+/* process: deep sage band */
+#process{background:var(--deep);color:#f1ede4}
+#process .muted{color:rgba(241,237,228,.72)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:rgba(241,237,228,.22)}
+.steps li{position:relative;padding-top:40px}
+.steps li::before{content:"";position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:var(--deep);border:2px solid var(--brass)}
+.steps li:last-child::before{background:var(--brass)}
+.steps h3{margin-bottom:10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
+.facts div{padding:22px 24px;border-radius:18px;background:rgba(241,237,228,.06)}
+.facts strong{display:block;font:500 19px/1.25 "Fraunces",serif;margin-bottom:6px}
+
+/* finishes sampler */
+.fingrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.room{position:relative;aspect-ratio:5/4;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 22% 18%,rgba(255,252,244,.9),rgba(255,252,244,0)),linear-gradient(#ebe3d7,#ddd3c4 70%);--door:#7f8c6b;--wt:#f1efea;box-shadow:inset 0 0 0 1px var(--line)}
+.room .floor{position:absolute;inset:auto 0 0;height:16%;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 13px,rgba(0,0,0,.07) 13px 14px),linear-gradient(#a57444,#7f5631);box-shadow:inset 0 10px 18px -8px rgba(0,0,0,.35)}
+.room .splash{position:absolute;left:9%;right:9%;bottom:calc(16% + 54%);height:11%;background:var(--sp,var(--wt));opacity:.9;box-shadow:inset 0 2px 0 rgba(0,0,0,.06),0 -1px 0 rgba(0,0,0,.05)}
+.room .cab{position:absolute;left:11%;right:11%;bottom:16%;height:54%;display:grid;grid-template-rows:auto 22% minmax(0,1fr) 7%;gap:0}
+.room .slab{margin:0 -4%;height:clamp(12px,2.2vw,22px);background:var(--wt);box-shadow:0 8px 12px -6px rgba(0,0,0,.35),inset 0 -3px 0 rgba(0,0,0,.08)}
+.room .row{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px 5px 0;background:color-mix(in srgb,var(--door) 82%,#000)}
+.room .row+.row{padding-bottom:5px}
+.room .pane{position:relative;background:var(--door);box-shadow:inset 0 0 0 clamp(7px,1.3vw,13px) var(--door),inset 0 0 0 clamp(8px,1.45vw,14.5px) rgba(0,0,0,.16),inset 3px 3px 10px rgba(0,0,0,.12),inset -2px -2px 0 rgba(255,255,255,.08)}
+.room .pane::after{content:"";position:absolute;width:clamp(6px,1vw,10px);height:clamp(6px,1vw,10px);border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1d7a4,#b0844a 60%,#7c5a2e);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.room .drawers .pane::after{width:clamp(22px,3.4vw,34px);height:clamp(6px,.9vw,9px);border-radius:0 0 9px 9px;left:50%;top:40%;transform:translateX(-50%)}
+.room .doors .pane:first-child::after{right:12%;top:12%}.room .doors .pane:last-child::after{left:12%;top:12%}
+.room .plinth{background:color-mix(in srgb,var(--door) 55%,#000)}
+.room .door-oak{background:repeating-linear-gradient(90deg,#b88a56 0 6px,#ad7f4b 6px 13px,#c09460 13px 19px)}
+.wt-quartz{--wt:linear-gradient(100deg,rgba(255,255,255,0) 34%,rgba(150,150,150,.28) 35.5%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(160,160,160,.2) 71%,rgba(255,255,255,0) 73%),#f1efea}
+.wt-calacatta{--wt:linear-gradient(115deg,rgba(255,255,255,0) 20%,rgba(176,140,90,.35) 22%,rgba(255,255,255,0) 25%,rgba(255,255,255,0) 58%,rgba(120,120,120,.3) 60%,rgba(255,255,255,0) 62%),#f6f3ee}
+.wt-oak{--wt:linear-gradient(rgba(255,255,255,.08),rgba(0,0,0,.06)),repeating-linear-gradient(90deg,#b5844f 0 22px,#ad7c47 22px 40px,#b98a56 40px 66px,#b0804b 66px 84px);--sp:linear-gradient(rgba(0,0,0,.07) 1px,transparent 1px) 0 0/30px 15px,linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px) 0 0/30px 15px,#f3f1ec}
+.wt-granite{--wt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .9 0 0 0 0 .88 0 0 0 3 -1.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,#1e1f20}
+.room .name{position:absolute;left:16px;top:14px;padding:6px 12px;border-radius:999px;background:rgba(248,246,241,.88);font-size:14px;font-weight:600}
+.pick h3{font:600 15px/1.3 "Figtree",sans-serif;margin:26px 0 12px}
+.pick h3:first-of-type{margin-top:28px}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 7px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 15px/1 "Figtree",sans-serif;color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.sw button i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sw button:hover{border-color:var(--muted)}
+
+/* survey form */
+#quote{background:var(--plaster)}
+.bookgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,90px)}
+.info{display:flex;flex-direction:column;gap:22px}
+.info dl{margin:8px 0 0;display:grid;gap:14px}
+.info dt{font-size:13px;font-weight:600;color:var(--brass)}.info dd{margin:2px 0 0;font-size:17px}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.areas span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.6);font-size:14px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:#fff;border-radius:22px;padding:clamp(22px,3vw,36px);box-shadow:0 20px 50px -30px rgba(31,26,20,.35)}
+.f{display:flex;flex-direction:column;gap:6px}.f.full{grid-column:1/-1}
+label,.lbl{font-size:13px;font-weight:600;color:var(--muted)}
+input,select,textarea{font:16px/1.4 "Figtree",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:100px;resize:vertical}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6456' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(77,93,67,.15)}
+.err{font-size:13px;color:#a3362b}
+.drop{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px;border:1.5px dashed rgba(31,38,29,.25);border-radius:14px;background:var(--paper)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop label.btn{color:var(--ink);font-size:15px;min-height:44px;cursor:pointer}
+.drop:has(input:focus-visible){outline:2px solid var(--brass);outline-offset:3px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs img{width:54px;height:54px;object-fit:cover;border-radius:8px}
+form .submit{grid-column:1/-1;justify-self:start}
+.done{grid-column:1/-1;display:none;padding:18px 20px;border-radius:14px;background:rgba(77,93,67,.1);border:1px solid rgba(77,93,67,.35)}
+form.sent .done{display:block}
+
+.ltbs{padding-top:0;background:var(--plaster)}
+.ltbs-box{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:28px 48px;align-items:center;padding:clamp(26px,4vw,48px);border-radius:24px;background:var(--deep);color:#f1ede4}
+.ltbs-box .muted{color:rgba(241,237,228,.72)}
+.ltbs-box h2{margin:6px 0 12px}
+.ltbs-box p{max-width:56ch}
+.ltbs-cta{display:flex;flex-wrap:wrap;gap:12px}
+.ltbs-box .btn.solid{background:var(--lamp);color:var(--night)}
+footer{padding:40px max(5vw,20px) 48px;background:var(--paper)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+
+@media(max-width:1020px){.nav{display:none}.top .btn{margin-left:auto}}
+@media(max-width:900px){.head,.fingrid,.bookgrid{grid-template-columns:minmax(0,1fr)}.menu{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.steps::before{display:none}.facts{grid-template-columns:minmax(0,1fr)}.workgrid{grid-template-columns:minmax(0,1fr)}.ba{height:auto;width:100%;max-width:520px;aspect-ratio:4/5;margin:0 auto}.ba img{object-position:50% 62%}.ltbs-box{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.spec{grid-template-columns:minmax(0,1fr)}.brand small{display:none}.room{aspect-ratio:1/1}.room .cab{height:50%}.room .splash{bottom:calc(16% + 50%)}}
+@media(prefers-reduced-motion:reduce){.cue i{animation:none}.beat,.btn,.log li,.log li::before{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mark" viewBox="0 0 40 40"><path d="M7 35V22a13 13 0 0 1 26 0v13" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 5h10l-2.4 10.5h-5.2z" fill="#b0844a"/></symbol></defs></svg>
+
+<header class="top" id="top">
+  <a class="brand" href="#film" aria-label="Keystone Kitchens and Bathrooms, top of page"><svg><use href="#mark"/></svg><span><b>Keystone</b><small>Kitchens &amp; Bathrooms</small></span></a>
+  <nav class="nav" aria-label="Main"><a href="#services">Services</a><a href="#work">Our work</a><a href="#process">How it works</a><a href="#finishes">Finishes</a><a href="#quote">Contact</a></nav>
+  <a class="btn solid" href="#quote">Free survey</a>
+</header>
+
+<main>
+<section class="film" id="film" aria-label="Film: an empty room fitted step by step into a finished kitchen, ending with the lights coming on">
+  <div class="stage" id="stage">
+    <div class="halo" id="halo" aria-hidden="true"></div>
+    <div class="frame" id="frame">
+      <canvas id="cv" aria-hidden="true"></canvas>
+      <div class="loader" id="loader" role="status"><span><b id="loadBar"></b></span><em id="loadTxt" style="font-style:normal">Loading film</em></div>
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="topfade" aria-hidden="true"></div><div class="topfade2" aria-hidden="true"></div>
+    <div class="chip" id="chip" aria-hidden="true"><span id="chipTxt">Survey and first fix</span><i id="chipBar"></i></div>
+    <div class="copy">
+      <div class="beat" data-in="-1" data-out=".06">
+        <p class="label">Fitted kitchens and bathrooms, Dublin and Leinster</p>
+        <h1>Every great kitchen starts with an empty room.</h1>
+        <p>Scroll to watch one come together, from bare plaster to the lights coming on.</p>
+        <div class="ctas"><a class="btn solid" href="#quote">Book a free home survey</a><a class="btn ghost" href="#services">Services</a></div>
+      </div>
+      <div class="beat" data-in=".08" data-out=".17"><p class="label">Survey and first fix</p><h2>Measured to the millimetre.</h2><p>We survey the room, draw the plan, then run pipes and cables to exactly where your units will go.</p></div>
+      <div class="beat" data-in=".20" data-out=".29"><p class="label">Flooring</p><h2>The floor goes down first.</h2><p>It runs under every unit, so it never has to be cut around them later.</p></div>
+      <div class="beat" data-in=".32" data-out=".44"><p class="label">Units</p><h2>Built in, not dropped in.</h2><p>Every cabinet levelled, fixed and scribed tight to your walls.</p></div>
+      <div class="beat" data-in=".465" data-out=".525"><p class="label">Worktops</p><h2>Templated on site, cut to fit.</h2><p>Quartz, stone or solid oak, made from a digital template of your room.</p></div>
+      <div class="beat" data-in=".545" data-out=".605"><p class="label">Sink and appliances</p><h2>Plumbed, wired and tested.</h2><p>Our own plumber and electrician, so nobody waits on another trade.</p></div>
+      <div class="beat" data-in=".63" data-out=".74"><p class="label">Finishing touches</p><h2>Then it starts to feel like home.</h2><p>Pendants hung, handles on, stools in, and a deep clean before you walk in.</p></div>
+      <div class="beat" data-in=".80" data-out="9">
+        <p class="label">Handover</p>
+        <h2>Let there be light.</h2>
+        <p>Book a free home survey and we'll show you what your room could become.</p>
+        <div class="ctas"><a class="btn solid" href="#quote">Book a free home survey</a><a class="btn ghost" href="#finishes">Try a finish</a></div>
+      </div>
+    </div>
+    <ol class="log" id="log" aria-hidden="true"></ol>
+    <div class="cue" id="cue"><i></i>Scroll to build</div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>What we fit</h2>
+      <p class="muted">Designed, supplied and fitted by one team, from the first measure to the final clean. Every price is fixed in writing after your survey.</p>
+    </div>
+    <ul class="menu" id="menu"></ul>
+    <p class="note small muted">Sample prices for this demo site.</p>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap workgrid">
+    <div class="ba" id="ba">
+      <img src="assets/after.jpg" alt="After: a sage green shaker kitchen with a white quartz island, oak stools, brass pendants and a herringbone oak floor" loading="lazy">
+      <img class="before" src="assets/before.jpg" alt="Before: the same room as bare plaster walls with exposed copper pipes and a concrete floor" loading="lazy">
+      <span class="tag l">Before</span><span class="tag r">After</span>
+      <div class="handle" aria-hidden="true"></div>
+      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Before and after comparison, percentage of the before photo shown">
+    </div>
+    <div>
+      <h2>Same room. Same window.</h2>
+      <p class="muted" style="font-size:17px;margin-top:16px;max-width:46ch">Drag across the photo to compare the empty room with the finished kitchen from the film. Here's what went into it.</p>
+      <dl class="spec" id="spec"></dl>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="head">
+      <h2>How it works</h2>
+      <p class="muted">You get a day-by-day plan before we start, and one project manager who answers the phone from survey to handover.</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <div class="facts">
+      <div><strong>One team, every trade</strong><span class="muted">Fitters, plumber, electrician and tiler all work for us, not for someone else.</span></div>
+      <div><strong>A fixed price in writing</strong><span class="muted">Supply, fitting, waste removal and making good, all in one number.</span></div>
+      <div><strong>A clean site, every day</strong><span class="muted">Floors covered, dust kept down and the room swept before we leave.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="finishes">
+  <div class="wrap fingrid">
+    <div class="room wt-quartz" id="room" role="img" aria-label="Preview of a base unit in the chosen door colour and worktop">
+      <div class="splash"></div>
+      <div class="cab"><div class="slab"></div><div class="row drawers"><div class="pane"></div><div class="pane"></div></div><div class="row doors"><div class="pane"></div><div class="pane"></div></div><div class="plinth"></div></div>
+      <div class="floor"></div>
+      <span class="name" id="finName" aria-live="polite"></span>
+    </div>
+    <div class="pick">
+      <h2>Try a finish</h2>
+      <p class="muted" style="font-size:17px;margin-top:16px;max-width:44ch">Pick a door colour and a worktop to see them together. We bring real samples to your survey.</p>
+      <h3 id="doorLbl">Door colour</h3>
+      <div class="sw" id="doors" role="group" aria-labelledby="doorLbl"></div>
+      <h3 id="wtLbl">Worktop</h3>
+      <div class="sw" id="tops" role="group" aria-labelledby="wtLbl"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="quote">
+  <div class="wrap bookgrid">
+    <div class="info">
+      <h2>Book a free home survey</h2>
+      <p class="muted" style="font-size:17px">Tell us a little about the room. We'll call to arrange a time, measure up and talk through ideas, with no obligation.</p>
+      <dl>
+        <div><dt>Phone</dt><dd>01 234 5678</dd></div>
+        <div><dt>Email</dt><dd>hello@keystonekitchens.ie</dd></div>
+        <div><dt>Design studio</dt><dd>Sandyford, Dublin 18, by appointment</dd></div>
+        <div><dt>Hours</dt><dd>Mon to Fri 8:00 to 17:30, Sat 9:00 to 13:00</dd></div>
+        <div><dt>Areas we cover</dt><dd class="areas"><span>Dublin</span><span>Kildare</span><span>Meath</span><span>Wicklow</span><span>Louth</span><span>Westmeath</span></dd></div>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <div class="f"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><span class="err"></span></div>
+      <div class="f"><label for="phone">Mobile</label><input id="phone" name="phone" type="tel" autocomplete="tel" required><span class="err"></span></div>
+      <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><span class="err"></span></div>
+      <div class="f"><label for="eircode">Eircode</label><input id="eircode" name="eircode" autocomplete="postal-code" placeholder="e.g. D18 X2Y4"></div>
+      <div class="f"><label for="roomType">Project</label><select id="roomType" name="room" required><option value="">Choose one</option><option>New kitchen</option><option>New bathroom or en-suite</option><option>Utility or boot room</option><option>Worktop replacement</option><option>Something else</option></select><span class="err"></span></div>
+      <div class="f"><label for="budget">Rough budget</label><select id="budget" name="budget"><option value="">Not sure yet</option><option>Under €10,000</option><option>€10,000 to €20,000</option><option>€20,000 to €35,000</option><option>Over €35,000</option></select></div>
+      <div class="f full"><label for="when">When would you like it done?</label><select id="when" name="when"><option>As soon as possible</option><option>In 1 to 3 months</option><option>In 3 to 6 months</option><option>Just planning for now</option></select></div>
+      <div class="f full"><span class="lbl" id="photoLbl">Photos of the room as it is now (optional)</span>
+        <div class="drop"><input id="photos" type="file" accept="image/*" multiple aria-labelledby="photoLbl"><label class="btn ghost" for="photos">Add photos</label><span class="small muted" id="photoTxt">Up to 6 photos. They help us plan the survey.</span><div class="thumbs" id="thumbs"></div></div></div>
+      <div class="f full"><label for="notes">Anything we should know?</label><textarea id="notes" name="notes" placeholder="Moving the sink, knocking a wall, a style you love..."></textarea></div>
+      <button class="btn solid submit" type="submit">Request my free survey</button>
+      <div class="done" id="done" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section class="band ltbs" aria-label="About this demo">
+  <div class="wrap ltbs-box">
+    <div>
+      <p class="small muted">This is a demo website</p>
+      <h2>Want a website like this for your business?</h2>
+      <p class="muted">Let There Be Sites builds fast, modern websites for Irish businesses, like this one. Get in touch for a chat about yours.</p>
+    </div>
+    <div class="ltbs-cta">
+      <a class="btn solid" href="https://lettherebesites.ie" target="_blank" rel="noopener">Visit lettherebesites.ie</a>
+      <a class="btn ghost" href="tel:+353896013554">Call 089 601 3554</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#film"><svg><use href="#mark"/></svg><span><b>Keystone</b><small>Kitchens &amp; Bathrooms</small></span></a>
+    <p class="small muted">Demo website by <a href="https://lettherebesites.ie" target="_blank" rel="noopener">Let There Be Sites</a>, 089 601 3554. Business name, prices and contact details on this page are sample content.</p>
+  </div>
+</footer>
+
+<script>
+{
+/* ---------- content ---------- */
+const services=[
+  {t:'Fitted kitchens',d:'Shaker, handleless or in-frame, with quartz, stone or timber worktops and every appliance fitted.',p:'€14,500'},
+  {t:'Bathrooms and en-suites',d:'Full strip-out, new suite, tiling, heated towel rails and a proper extractor.',p:'€8,500'},
+  {t:'Utility and boot rooms',d:'Tall storage, a sink, washer and dryer stacked, and a place for wet coats and boots.',p:'€5,500'},
+  {t:'Wet rooms and accessible bathrooms',d:'Level-access showers, grab rails and non-slip floors, planned around how you move.',p:'€9,500'},
+  {t:'Worktop replacement',d:'New quartz, stone or oak worktops on your existing units, templated and fitted in two visits.',p:'€2,200'},
+  {t:'Design service',d:'A measured survey and 3D plan of your room, free when we fit the kitchen or bathroom.',p:'€350'}
+];
+const spec=[['Doors','Shaker, painted sage to order'],['Handles','Brushed brass cups and knobs'],['Worktops','White quartz, waterfall island ends'],['Floor','Oak herringbone, laid before the units'],['Lighting','Glass pendants, lit wall cabinets, LED strips'],['Sink','Belfast sink with a brass bridge tap']];
+const steps=[
+  ['Free home survey','We measure the room, check the pipes and power, and talk through how you cook and live in it.'],
+  ['Design and fixed quote','You get a 3D plan and one written price that covers supply, fitting and making good.'],
+  ['Fitting','Our own fitters and trades, with the room kept covered and swept at the end of every day.'],
+  ['Handover','We walk through everything with you, sort any snags, and register your guarantee.']
+];
+const stages=['Survey and first fix','Flooring','Units','Worktops','Sink and appliances','Finishing touches','Lights on'];
+const stageAt=[0,.18,.30,.45,.53,.61,.75];
+const doors=[['Sage','#7f8c6b'],['Forest','#3b4a3c'],['Ink blue','#2e3a4d'],['Chalk','#e8e2d5'],['Graphite','#46484b'],['Natural oak','oak']];
+const tops=[['White quartz','quartz','#efede8'],['Calacatta','calacatta','#f4efe6'],['Solid oak','oak','#b07f4d'],['Black granite','granite','#1e1f20']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('menu').innerHTML=services.map(s=>`<li><h3>${esc(s.t)}</h3><span class="from">from<strong>${esc(s.p)}</strong></span><p>${esc(s.d)}</p></li>`).join('');
+document.getElementById('spec').innerHTML=spec.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<li><h3>${esc(t)}</h3><p class="muted">${esc(d)}</p></li>`).join('');
+const log=document.getElementById('log');log.innerHTML=stages.map(s=>`<li>${esc(s)}</li>`).join('');
+const logItems=[...log.children];
+document.getElementById('chipBar').innerHTML=stages.map(()=>'<b></b>').join('');
+const chipBars=[...document.getElementById('chipBar').children],chipTxt=document.getElementById('chipTxt');
+
+/* ---------- scroll film ---------- */
+const top=document.getElementById('top'),film=document.getElementById('film'),stage=document.getElementById('stage'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const beats=[...stage.querySelectorAll('[data-in]')],halo=document.getElementById('halo'),cue=document.getElementById('cue');
+const loader=document.getElementById('loader'),loadBar=document.getElementById('loadBar'),loadTxt=document.getElementById('loadTxt');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VW=720,VH=1280,END=9.54;
+const video=document.createElement('video');
+video.muted=true;video.playsInline=true;video.preload='auto';video.setAttribute('muted','');video.setAttribute('playsinline','');
+const still=new Image();still.src='assets/first-frame.jpg';
+
+/* scroll progress -> film time, one stretch of scroll per stage of the fit */
+const seg=[[0,0],[.18,1.4],[.30,2.3],[.45,3.96],[.53,4.4],[.61,5.2],[.75,7.05],[.88,8.1],[1,END]];
+function timeAt(p){for(let i=1;i<seg.length;i++){if(p<=seg[i][0]){const[p0,t0]=seg[i-1],[p1,t1]=seg[i];return t0+(t1-t0)*(p-p0)/(p1-p0)}}return END}
+/* stage background follows the light in the room: plaster, daylight, then dusk */
+const bgStops=[[0,[233,225,214]],[.3,[238,233,225]],[.75,[236,231,223]],[.82,[27,23,20]],[1,[27,23,20]]];
+function bgAt(p){for(let i=1;i<bgStops.length;i++){if(p<=bgStops[i][0]){const[a,c0]=bgStops[i-1],[b,c1]=bgStops[i],u=(p-a)/(b-a);return`rgb(${c0.map((v,k)=>Math.round(v+(c1[k]-v)*u)).join(',')})`}}return'rgb(27,23,20)'}
+const clamp01=v=>Math.min(1,Math.max(0,v));
+
+let W=0,H=0,DPR=1,ready=false,curP=0,lastKey='';
+function resize(){DPR=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);lastKey=''}
+const canvasObserver=new ResizeObserver(resize);canvasObserver.observe(cv);
+
+/* survey marks pencilled onto the bare room, in film pixels */
+function seg2(a,b,e){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e);ctx.stroke()}
+function tag(text,x,y,e,dark,align){if(e<.85)return;ctx.globalAlpha*=clamp01((e-.85)/.15)*1;ctx.font='600 19px Figtree, system-ui, sans-serif';
+  const w=ctx.measureText(text).width+16,h=26,x0=align==='l'?x:x-w/2;ctx.fillStyle=dark?'rgba(27,23,20,.72)':'rgba(236,228,216,.94)';
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(x0,y-h/2,w,h,6):ctx.rect(x0,y-h/2,w,h);ctx.fill();
+  ctx.fillStyle=dark?'#fff':'#262b22';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(text,x0+8,y+1)}
+function guides(p){
+  const d=clamp01((p-.025)/.11),fade=1-clamp01((p-.165)/.04);if(d<=0||fade<=0)return;
+  const e=k=>clamp01((d-k*.2)/.4);
+  ctx.save();ctx.globalAlpha=fade;ctx.lineCap='round';
+  ctx.strokeStyle='rgba(38,43,34,.85)';ctx.lineWidth=2.2;ctx.setLineDash([]);
+  const e1=e(0),e2=e(1),e3=e(2),e4=e(2.9);
+  seg2([242,318],[242,290],Math.min(1,e1*3));seg2([466,318],[466,290],Math.min(1,e1*3));seg2([242,302],[466,302],e1);
+  seg2([206,326],[230,326],Math.min(1,e2*3));seg2([206,628],[230,628],Math.min(1,e2*3));seg2([218,326],[218,628],e2);
+  ctx.setLineDash([10,9]);seg2([56,662],[664,662],e3);ctx.setLineDash([]);
+  ctx.save();ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=2.6;ctx.setLineDash([14,10]);
+  const P=[[95,1062],[625,1062],[580,905],[140,905],[95,1062]];let L=0;const segs=[];for(let i=1;i<P.length;i++){const l=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);segs.push(l);L+=l}
+  let left=L*e4;for(let i=1;i<P.length&&left>0;i++){const k=Math.min(1,left/segs[i-1]);seg2(P[i-1],P[i],k);left-=segs[i-1]}
+  ctx.restore();
+  ctx.save();tag('1200',354,302,e1);ctx.restore();
+  ctx.save();tag('1600',218,477,e2);ctx.restore();
+  ctx.save();tag('Worktop height 900',84,662,e3,false,'l');ctx.restore();
+  ctx.save();tag('Island 2400 × 1000',360,984,e4,true);ctx.restore();
+  ctx.restore()}
+
+function draw(src,p){
+  if(!W||!H)return;
+  const s=Math.max(W/VW,H/VH),dw=VW*s,dh=VH*s,dx=(W-dw)/2,dy=(H-dh)/2;
+  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.drawImage(src,dx,dy,dw,dh);
+  if(p<.22){ctx.setTransform(DPR*s,0,0,DPR*s,DPR*dx,DPR*dy);guides(p)}
+}
+function progress(){const r=film.getBoundingClientRect(),span=film.offsetHeight-stage.clientHeight;return span>0?clamp01(-r.top/span):0}
+function beatsAt(p){for(const b of beats){const a=clamp01((p-+b.dataset.in)/.02)*clamp01((+b.dataset.out-p)/.02);
+  b.style.opacity=a;b.style.transform=reduce?'none':`translateY(${(1-a)*16}px)`;b.style.visibility=a>.02?'visible':'hidden'}}
+let lastStage=-1;
+function tick(){
+  const p=progress();
+  curP+=(p-curP)*(reduce?1:.2);if(Math.abs(p-curP)<.0004)curP=p;
+  const t=timeAt(curP),gk=curP<.22?curP.toFixed(4):'g';
+  if(ready){const ft=Math.min(t,(video.duration||END)-.03);
+    if(!video.seeking&&Math.abs(video.currentTime-ft)>1/48)video.currentTime=ft;
+    const key=video.currentTime.toFixed(3)+'|'+gk+'|'+W+'|'+H;if(key!==lastKey){draw(video,curP);lastKey=key}}
+  else if(still.complete&&still.naturalWidth){const key='s|'+gk+'|'+W+'|'+H;if(key!==lastKey){draw(still,curP);lastKey=key}}
+  beatsAt(curP);
+  stage.style.setProperty('--sbg',bgAt(curP));stage.style.setProperty('--grid',(.9*(1-clamp01(curP/.3))).toFixed(3));
+  halo.style.opacity=clamp01((curP-.8)/.08).toFixed(3);cue.style.opacity=(1-clamp01(curP/.04)).toFixed(3);
+  let si=0;for(let i=0;i<stageAt.length;i++)if(curP>=stageAt[i])si=i;
+  if(si!==lastStage){lastStage=si;logItems.forEach((li,i)=>{li.className=i<si?'past':i===si?'now':''});chipBars.forEach((b,i)=>b.classList.toggle('on',i<=si));chipTxt.textContent=stages[si]+' · '+(si+1)+' of '+stages.length}
+  const inFilm=film.getBoundingClientRect().bottom>70,dusk=curP>.79;
+  stage.classList.toggle('night',dusk);top.classList.toggle('night',inFilm&&dusk);top.classList.toggle('solid',!inFilm);
+  requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{lastKey=''});
+
+function setLoad(f){loadBar.style.width=Math.round(f*100)+'%';loadTxt.textContent='Loading film '+Math.round(f*100)+'%'}
+video.addEventListener('loadeddata',()=>{ready=true;lastKey='';loader.hidden=true;
+  const pr=video.play();if(pr&&pr.then)pr.then(()=>video.pause()).catch(()=>{})},{once:true});
+video.addEventListener('seeked',()=>{lastKey=''});
+async function loadFilm(){const url='assets/film.mp4';
+  try{const res=await fetch(url);if(!res.ok||!res.body)throw new Error('fetch');
+    const len=+res.headers.get('content-length')||8607186,reader=res.body.getReader(),parts=[];let got=0;
+    for(;;){const{done,value}=await reader.read();if(done)break;parts.push(value);got+=value.length;setLoad(Math.min(1,got/len))}
+    video.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}))}
+  catch(e){video.src=url}
+  video.load()}
+loadFilm();
+
+/* ---------- before / after ---------- */
+const ba=document.getElementById('ba'),baRange=document.getElementById('baRange');let dragging=false;
+function setX(v){v=Math.max(0,Math.min(100,v));ba.style.setProperty('--x',v+'%');baRange.value=v}
+function fromPointer(e){const r=ba.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)}
+ba.addEventListener('pointerdown',e=>{dragging=true;ba.setPointerCapture(e.pointerId);fromPointer(e)});
+ba.addEventListener('pointermove',e=>{if(dragging)fromPointer(e)});
+ba.addEventListener('pointerup',()=>{dragging=false});ba.addEventListener('pointercancel',()=>{dragging=false});
+ba.addEventListener('click',()=>baRange.focus({preventScroll:true}));
+baRange.addEventListener('input',()=>setX(+baRange.value));
+
+/* ---------- finish sampler ---------- */
+const room=document.getElementById('room'),finName=document.getElementById('finName'),doorsEl=document.getElementById('doors'),topsEl=document.getElementById('tops');
+const oakBg='repeating-linear-gradient(90deg,#b88a56 0 4px,#ad7f4b 4px 8px,#c09460 8px 12px)';
+let door=0,wt=0;
+doorsEl.innerHTML=doors.map(([n,c],i)=>`<button type="button" data-i="${i}" aria-pressed="${i===door}"><i style="background:${c==='oak'?oakBg:c}"></i>${esc(n)}</button>`).join('');
+topsEl.innerHTML=tops.map(([n,k,c],i)=>`<button type="button" data-i="${i}" aria-pressed="${i===wt}"><i class="wt-${k}" style="background:var(--wt)"></i>${esc(n)}</button>`).join('');
+function paint(){const[dn,dc]=doors[door],[tn,tk]=tops[wt];
+  room.style.setProperty('--door',dc==='oak'?'#b4864f':dc);
+  room.querySelectorAll('.pane').forEach(el=>el.classList.toggle('door-oak',dc==='oak'));
+  room.className='room wt-'+tk;finName.textContent=`${dn} shaker with ${tn.toLowerCase()}`;
+  doorsEl.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===door));
+  topsEl.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===wt))}
+doorsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){door=+b.dataset.i;paint()}});
+topsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){wt=+b.dataset.i;paint()}});
+paint();
+
+/* ---------- survey form (demo: nothing is sent) ---------- */
+const form=document.getElementById('form'),done=document.getElementById('done'),photos=document.getElementById('photos'),thumbs=document.getElementById('thumbs'),photoTxt=document.getElementById('photoTxt');
+let urls=[];
+photos.addEventListener('change',()=>{urls.forEach(u=>URL.revokeObjectURL(u));const files=[...photos.files].filter(f=>f.type.startsWith('image/')).slice(0,6);
+  urls=files.map(f=>URL.createObjectURL(f));thumbs.innerHTML=urls.map((u,i)=>`<img src="${u}" alt="Room photo ${i+1}">`).join('');
+  photoTxt.textContent=files.length?`${files.length} photo${files.length>1?'s':''} added`+(photos.files.length>6?' (first 6 kept)':''):'Up to 6 photos. They help us plan the survey.'});
+form.addEventListener('submit',e=>{e.preventDefault();let ok=true;
+  for(const el of form.querySelectorAll('[required],#email')){const err=el.parentElement.querySelector('.err');
+    let msg='';if(el.required&&!el.value.trim())msg='Please fill this in.';
+    else if(el.id==='phone'&&el.value.replace(/\D/g,'').length<7)msg='Please enter a valid mobile number.';
+    else if(el.id==='email'&&el.value.trim()&&!/^\S+@\S+\.\S+$/.test(el.value.trim()))msg='Please check your email address.';
+    if(err)err.textContent=msg;el.setAttribute('aria-invalid',msg?'true':'false');if(msg&&ok){ok=false;el.focus()}}
+  if(!ok)return;
+  const nm=document.getElementById('name').value.trim(),rt=document.getElementById('roomType').value.toLowerCase();
+  done.textContent=`Thanks, ${nm}. This is a demo site, so nothing was sent. On the live site, Keystone would call you within one working day to book a survey for your ${rt.replace(/^new /,'')}.`;
+  form.classList.add('sent')});
+}
+</script>
+</body>
+</html>
